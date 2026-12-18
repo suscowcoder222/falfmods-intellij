@@ -6,6 +6,9 @@ plugins {
 repositories {
 	maven { url 'https://repo.polyfrost.org/releases' }
 	maven { url 'https://repo.polyfrost.org/snapshots' }
+	maven { url 'https://maven.google.com' }
+	maven { url 'https://maven.pkg.jetbrains.space/public/p/compose/dev' }
+	mavenCentral()
 }
 
 loom {
