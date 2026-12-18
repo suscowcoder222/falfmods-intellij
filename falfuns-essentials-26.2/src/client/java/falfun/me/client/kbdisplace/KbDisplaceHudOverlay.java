@@ -1,5 +1,6 @@
 package falfun.me.client.kbdisplace;
 
+import falfun.me.client.KbDisplaceHudWrapper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.DeltaTracker;
@@ -11,6 +12,7 @@ import net.minecraft.resources.Identifier;
 /**
  * Renders the KB displacement training HUD overlay.
  * Green = hit timing was optimal, Red = off tick range.
+ * Position controlled by OneConfig HUD editor via KbDisplaceHudWrapper.
  */
 public class KbDisplaceHudOverlay implements HudElement {
     private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath("falfuns-essentials", "kb_displace_hud");
@@ -31,10 +33,11 @@ public class KbDisplaceHudOverlay implements HudElement {
     public void extractRenderState(GuiGraphicsExtractor extractor, DeltaTracker deltaTracker) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null) return;
+        if (KbDisplaceHudWrapper.POSITION.isHidden()) return;
 
         Font font = client.font;
-        int x = 10;
-        int y = 10;
+        int x = (int) KbDisplaceHudWrapper.POSITION.getX();
+        int y = (int) KbDisplaceHudWrapper.POSITION.getY();
         int lineHeight = 12;
 
         // Current tick counter

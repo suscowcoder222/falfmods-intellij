@@ -1,5 +1,6 @@
 package falfun.me.client.mending;
 
+import falfun.me.client.MendHudWrapper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.DeltaTracker;
@@ -11,6 +12,7 @@ import net.minecraft.resources.Identifier;
 /**
  * Mend IQ HUD overlay - shows each armor piece's durability
  * and how many XP bottles are needed to fully mend it.
+ * Position controlled by OneConfig HUD editor via MendHudWrapper.
  *
  * Layout:
  * ┌─────────────┐
@@ -41,14 +43,14 @@ public class MendHudOverlay implements HudElement {
     public void extractRenderState(GuiGraphicsExtractor extractor, DeltaTracker deltaTracker) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null) return;
+        if (MendHudWrapper.POSITION.isHidden()) return;
 
         Font font = client.font;
         MendTracker.ArmorPiece[] armor = MendTracker.INSTANCE.getArmorData();
 
-        // Position: top-right area
-        int screenW = extractor.guiWidth();
-        int x = screenW - 140;
-        int y = 10;
+        // Position from OneConfig HUD editor
+        int x = (int) MendHudWrapper.POSITION.getX();
+        int y = (int) MendHudWrapper.POSITION.getY();
         int lineHeight = 14;
 
         // Title
