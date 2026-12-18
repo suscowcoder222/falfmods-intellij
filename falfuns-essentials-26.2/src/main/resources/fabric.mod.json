@@ -3,7 +3,7 @@
 	"id": "falfuns-essentials",
 	"version": "${version}",
 	"name": "Falfun's Essentials",
-	"description": "Essential PvP tools for Minecraft - KB displacement trainer, Mend IQ, and more.",
+	"description": "Essential PvP tools: KB displacement trainer + Mend IQ (smart mending helper). Optimized for OneClient.",
 	"authors": [
 		"Falfun"
 	],
