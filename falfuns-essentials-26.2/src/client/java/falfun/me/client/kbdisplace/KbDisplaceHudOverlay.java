@@ -1,4 +1,4 @@
-package falfun.me.client;
+package falfun.me.client.kbdisplace;
 
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -13,7 +13,7 @@ import net.minecraft.resources.Identifier;
  * Green = hit timing was optimal, Red = off tick range.
  */
 public class KbDisplaceHudOverlay implements HudElement {
-    private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath("kbdisplacehud", "training_hud");
+    private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath("falfuns-essentials", "kb_displace_hud");
 
     private static final int COLOR_GREEN = 0x00FF00;
     private static final int COLOR_RED = 0xFF3333;
@@ -64,7 +64,7 @@ public class KbDisplaceHudOverlay implements HudElement {
 
             // Optimal tick marker info
             String optimalText = "Optimal: tick " + KbDisplaceTracker.OPTIMAL_TICK
-                    + " (\u00B1" + KbDisplaceTracker.GOOD_WINDOW + ")";
+                    + " (±" + KbDisplaceTracker.GOOD_WINDOW + ")";
             extractor.text(font, optimalText, x, y, COLOR_WHITE, true);
             y += lineHeight;
 

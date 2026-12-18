@@ -1,4 +1,4 @@
-package falfun.me.client;
+package falfun.me.client.kbdisplace;
 
 /**
  * Tracks attack timing for KB displacement feedback.
@@ -15,7 +15,6 @@ public class KbDisplaceTracker {
     private int ticksSinceLastAttack = 0;
     private int lastHitTickOffset = 0;
     private boolean hasHit = false;
-    private long lastAttackTime = -1;
 
     private KbDisplaceTracker() {}
 

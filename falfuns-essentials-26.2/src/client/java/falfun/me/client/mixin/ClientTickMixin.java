@@ -1,6 +1,6 @@
 package falfun.me.client.mixin;
 
-import falfun.me.client.KbDisplaceTracker;
+import falfun.me.client.kbdisplace.KbDisplaceTracker;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
