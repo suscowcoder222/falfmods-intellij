@@ -3,17 +3,17 @@ package falfun.me.client;
 import falfun.me.FalfunsEssentials;
 import org.polyfrost.oneconfig.api.hud.v1.OneConfigHudWrapper;
 
-public class MendHudWrapper implements OneConfigHudWrapper {
-    public static final HudPosition POSITION = new HudPosition(10, 100);
+public class ArmorHudWrapper implements OneConfigHudWrapper {
+    public static final HudPosition POSITION = new HudPosition(10, 10);
 
-    private String id = "falfuns-essentials/mend-iq";
-    private String name = "Mend IQ";
+    private String id = "falfuns-essentials/armor-hud";
+    private String name = "Armor HUD";
     private float x = 10;
-    private float y = 100;
+    private float y = 10;
     private float scale = 1.0f;
     private boolean hidden = false;
-    private float scaledWidth = 140;
-    private float scaledHeight = 70;
+    private float scaledWidth = 200;
+    private float scaledHeight = 30;
 
     @Override public String getId() { return id; }
     @Override public void setId(String id) { this.id = id; }

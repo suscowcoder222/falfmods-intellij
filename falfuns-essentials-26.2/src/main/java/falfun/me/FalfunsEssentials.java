@@ -11,7 +11,7 @@ public class FalfunsEssentials implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Falfun's Essentials loaded! KB Displace + Mend IQ");
+        LOGGER.info("Falfun's Essentials loaded! Armor HUD + KB Displace Popup");
     }
 
     public static Identifier id(String path) {

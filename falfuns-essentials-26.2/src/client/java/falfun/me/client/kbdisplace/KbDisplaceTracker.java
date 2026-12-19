@@ -15,6 +15,9 @@ public class KbDisplaceTracker {
     private int ticksSinceLastAttack = 0;
     private int lastHitTickOffset = 0;
     private boolean hasHit = false;
+    private long lastHitTime = 0;
+
+    private static final long RECENT_HIT_DURATION_MS = 2500;
 
     private KbDisplaceTracker() {}
 
@@ -22,6 +25,7 @@ public class KbDisplaceTracker {
     public void onAttack() {
         hasHit = true;
         lastHitTickOffset = ticksSinceLastAttack;
+        lastHitTime = System.currentTimeMillis();
         ticksSinceLastAttack = 0;
     }
 
@@ -50,10 +54,21 @@ public class KbDisplaceTracker {
         return hasHit;
     }
 
+    /** Timestamp of the last hit in millis */
+    public long getLastHitTime() {
+        return lastHitTime;
+    }
+
+    /** Whether the player hit recently (within RECENT_HIT_DURATION_MS) */
+    public boolean isRecentlyHit() {
+        return hasHit && (System.currentTimeMillis() - lastHitTime) < RECENT_HIT_DURATION_MS;
+    }
+
     /** Reset for a new target */
     public void reset() {
         ticksSinceLastAttack = 0;
         lastHitTickOffset = 0;
         hasHit = false;
+        lastHitTime = 0;
     }
 }

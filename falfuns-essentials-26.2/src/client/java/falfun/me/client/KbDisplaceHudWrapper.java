@@ -4,16 +4,16 @@ import falfun.me.FalfunsEssentials;
 import org.polyfrost.oneconfig.api.hud.v1.OneConfigHudWrapper;
 
 public class KbDisplaceHudWrapper implements OneConfigHudWrapper {
-    public static final HudPosition POSITION = new HudPosition(10, 10);
+    public static final HudPosition POSITION = new HudPosition(10, 50);
 
     private String id = "falfuns-essentials/kb-displace";
-    private String name = "KB Displace Trainer";
+    private String name = "KB Displace Popup";
     private float x = 10;
-    private float y = 10;
+    private float y = 50;
     private float scale = 1.0f;
     private boolean hidden = false;
-    private float scaledWidth = 200;
-    private float scaledHeight = 80;
+    private float scaledWidth = 60;
+    private float scaledHeight = 20;
 
     @Override public String getId() { return id; }
     @Override public void setId(String id) { this.id = id; }
