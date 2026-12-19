@@ -64,7 +64,7 @@ public class MendHudOverlay implements HudElement {
 
         for (int i = 0; i < 4; i++) {
             var piece = armor[i];
-            if (!piece.isEquipped()) continue;
+            if (piece == null || !piece.isEquipped()) continue;
 
             String slotName = MendTracker.slotName(i);
 

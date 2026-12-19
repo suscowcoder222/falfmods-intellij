@@ -28,8 +28,13 @@ public class MendTracker {
         EquipmentSlot.HEAD     // helmet
     };
 
-    private ArmorPiece[] lastArmorData = new ArmorPiece[4];
-    private int tickCounter = 0;
+    private ArmorPiece[] lastArmorData = new ArmorPiece[] {
+        new ArmorPiece(null, 0, 0, 0, false),
+        new ArmorPiece(null, 0, 0, 0, false),
+        new ArmorPiece(null, 0, 0, 0, false),
+        new ArmorPiece(null, 0, 0, 0, false)
+    };
+    private int tickCounter = 5; // force refresh on first call
 
     private MendTracker() {}
 
