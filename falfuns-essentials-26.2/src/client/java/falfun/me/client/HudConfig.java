@@ -46,14 +46,6 @@ public class HudConfig {
     // ==================== Power Mode ====================
     public boolean powerModeEnabled = false;
 
-    // ==================== Block Highlight ====================
-    public boolean blockHighlightEnabled = true;
-    public int blockHighlightColor = 0xFFFF5555;
-    public float blockHighlightWidth = 2f;
-    public boolean blockHighlightThroughWalls = false;
-    public int blockHighlightMode = 0; // 0=outline, 1=filled, 2=both
-    public float blockHighlightOpacity = 100f;
-
     public HudConfig() {
         INSTANCE = this;
     }
