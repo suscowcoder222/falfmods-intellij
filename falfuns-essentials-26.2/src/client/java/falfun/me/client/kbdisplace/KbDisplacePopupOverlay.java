@@ -1,5 +1,6 @@
 package falfun.me.client.kbdisplace;
 
+import falfun.me.client.HudConfig;
 import falfun.me.client.KbDisplaceHudWrapper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -10,17 +11,14 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
 /**
- * Transient KB displacement popup overlay.
- * Shows briefly on hit then fades after ~2 seconds.
- * Green "✓" for good hit (tick 8-12), Red "✗ (+7)" for bad hit showing offset.
+ * KB Displace timing indicator — similar to jump reset mods.
+ * Shows a persistent indicator when recently hit:
+ * - Green ✓ + streak count for good hits
+ * - Red ✗ (+offset) "N ticks" for bad hits
+ * Fades over configurable duration.
  */
 public class KbDisplacePopupOverlay implements HudElement {
     private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath("falfuns-essentials", "kb_displace_popup");
-
-    private static final int COLOR_GREEN = 0x55FF55;
-    private static final int COLOR_RED = 0xFF5555;
-
-    private static final long FADE_DURATION_MS = 2000;
 
     public static void register() {
         HudElementRegistry.addLast(HUD_ID, new KbDisplacePopupOverlay());
@@ -32,8 +30,10 @@ public class KbDisplacePopupOverlay implements HudElement {
         if (client.player == null) return;
         if (KbDisplaceHudWrapper.POSITION.isHidden()) return;
 
-        KbDisplaceTracker tracker = KbDisplaceTracker.INSTANCE;
+        HudConfig cfg = HudConfig.INSTANCE;
+        if (cfg == null) return;
 
+        KbDisplaceTracker tracker = KbDisplaceTracker.INSTANCE;
         if (!tracker.isRecentlyHit()) return;
 
         Font font = client.font;
@@ -41,20 +41,23 @@ public class KbDisplacePopupOverlay implements HudElement {
         int y = (int) KbDisplaceHudWrapper.POSITION.getY();
 
         long elapsed = System.currentTimeMillis() - tracker.getLastHitTime();
-        int alpha = (int) (255 * Math.max(0, 1.0f - (float) elapsed / FADE_DURATION_MS));
-        if (alpha <= 4) return; // fully faded
+        int alpha = (int) (255 * Math.max(0, 1.0f - (float) elapsed / cfg.fadeDurationMs));
+        if (alpha <= 4) return;
 
         int colorAlpha = (alpha << 24) & 0xFF000000;
 
         if (tracker.wasLastHitGood()) {
-            String text = "\u2714"; // check mark
-            int textColor = colorAlpha | (COLOR_GREEN & 0x00FFFFFF);
-            extractor.text(font, text, x, y, textColor, true);
+            if (!cfg.showOnGoodHit) return;
+            String text = "✓ " + tracker.getHitStreak();
+            int textColor = colorAlpha | (cfg.goodHitColor & 0x00FFFFFF);
+            extractor.text(font, text, x, y, textColor, cfg.kbTextShadow);
         } else {
-            int offset = tracker.getLastHitOffset();
-            String text = "\u2717 (+" + offset + ")"; // cross mark with offset
-            int textColor = colorAlpha | (COLOR_RED & 0x00FFFFFF);
-            extractor.text(font, text, x, y, textColor, true);
+            String offset = cfg.showOffsetOnBadHit
+                ? " (+" + tracker.getLastHitOffset() + ")"
+                : "";
+            String text = "✗" + offset + " " + tracker.getLastNTicks() + "t";
+            int textColor = colorAlpha | (cfg.badHitColor & 0x00FFFFFF);
+            extractor.text(font, text, x, y, textColor, cfg.kbTextShadow);
         }
     }
 }
