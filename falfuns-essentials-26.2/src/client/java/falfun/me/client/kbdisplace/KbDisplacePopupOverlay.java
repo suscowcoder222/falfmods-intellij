@@ -39,19 +39,12 @@ public class KbDisplacePopupOverlay implements HudElement {
         if (alpha <= 4) return;
 
         int colorAlpha = (alpha << 24) & 0xFF000000;
+        int offset = tracker.getLastHitOffset();
+        String text = (offset > 0 ? "+" : "") + offset;
+        int textColor = colorAlpha | (tracker.wasLastHitGood()
+            ? (cfg.goodHitColor & 0x00FFFFFF)
+            : (cfg.badHitColor & 0x00FFFFFF));
 
-        if (tracker.wasLastHitGood()) {
-            if (!cfg.showOnGoodHit) return;
-            String text = "✓ " + tracker.getHitStreak();
-            int textColor = colorAlpha | (cfg.goodHitColor & 0x00FFFFFF);
-            extractor.text(font, text, x, y, textColor, cfg.kbTextShadow);
-        } else {
-            String offset = cfg.showOffsetOnBadHit
-                ? " (+" + tracker.getLastHitOffset() + ")"
-                : "";
-            String text = "✗" + offset + " " + tracker.getLastNTicks() + "t";
-            int textColor = colorAlpha | (cfg.badHitColor & 0x00FFFFFF);
-            extractor.text(font, text, x, y, textColor, cfg.kbTextShadow);
-        }
+        extractor.text(font, text, x, y, textColor, cfg.kbTextShadow);
     }
 }

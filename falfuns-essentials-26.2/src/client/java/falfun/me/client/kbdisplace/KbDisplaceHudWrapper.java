@@ -76,5 +76,5 @@ public class KbDisplaceHudWrapper implements OneConfigHudWrapper {
     }
 
     @Override
-    public HudResize getResizeAxes() { return HudResize.None; }
+    public HudResize getResizeAxes() { return HudResize.Both; }
 }
