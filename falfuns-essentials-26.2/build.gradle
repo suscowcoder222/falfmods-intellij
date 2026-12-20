@@ -30,6 +30,7 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+	implementation "net.fabricmc.fabric-api:fabric-rendering-v1:${project.fabric_api_version}"
 
 	// OneConfig for HUD editor support (compileOnly — provided at runtime)
 	compileOnly "org.polyfrost.oneconfig:26.2-fabric:1.10.2"
