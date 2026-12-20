@@ -12,8 +12,9 @@ public class ArmorHudWrapper implements OneConfigHudWrapper {
     private float y = 10;
     private float scale = 1.0f;
     private boolean hidden = false;
-    private float scaledWidth = 200;
-    private float scaledHeight = 30;
+    // Wide enough for horizontal (4 bars + gaps) and tall enough for vertical (4 rows)
+    private float scaledWidth = 220;
+    private float scaledHeight = 130;
 
     @Override public String getId() { return id; }
     @Override public void setId(String id) { this.id = id; }

@@ -3,6 +3,7 @@ package falfun.me.client;
 import cc.polyfrost.oneconfig.api.config.v1.Category;
 import cc.polyfrost.oneconfig.api.config.v1.Config;
 import cc.polyfrost.oneconfig.api.config.v1.annotations.Color;
+import cc.polyfrost.oneconfig.api.config.v1.annotations.Dropdown;
 import cc.polyfrost.oneconfig.api.config.v1.annotations.KeyBind;
 import cc.polyfrost.oneconfig.api.config.v1.annotations.Slider;
 import cc.polyfrost.oneconfig.api.config.v1.annotations.Switch;
@@ -15,14 +16,41 @@ import cc.polyfrost.oneconfig.api.config.v1.annotations.Switch;
 public class HudConfig extends Config {
     public static HudConfig INSTANCE;
 
+    public enum Orientation {
+        HORIZONTAL,
+        VERTICAL
+    }
+
+    public enum BarColorMode {
+        GRADIENT,
+        CUSTOM
+    }
+
     // ==================== Armor HUD ====================
+
+    @Dropdown(
+            title = "Orientation",
+            description = "Horizontal (row) or vertical (column) layout",
+            category = "Armor HUD",
+            subcategory = "Layout"
+    )
+    public Orientation orientation = Orientation.HORIZONTAL;
+
+    @Slider(
+            title = "Scale",
+            description = "Scale multiplier for the entire HUD",
+            category = "Armor HUD",
+            subcategory = "Layout",
+            min = 0.5f, max = 3.0f, step = 0.1f
+    )
+    public float hudScale = 1.0f;
 
     @Slider(
             title = "Bar Width",
             description = "Width of each durability bar in pixels",
             category = "Armor HUD",
             subcategory = "Dimensions",
-            min = 20f, max = 100f, step = 1f
+            min = 10f, max = 100f, step = 1f
     )
     public float barWidth = 40f;
 
@@ -31,7 +59,7 @@ public class HudConfig extends Config {
             description = "Height of each durability bar in pixels",
             category = "Armor HUD",
             subcategory = "Dimensions",
-            min = 3f, max = 12f, step = 1f
+            min = 2f, max = 16f, step = 1f
     )
     public float barHeight = 5f;
 
@@ -40,33 +68,93 @@ public class HudConfig extends Config {
             description = "Space between adjacent armor piece slots in pixels",
             category = "Armor HUD",
             subcategory = "Dimensions",
-            min = 0f, max = 20f, step = 1f
+            min = 0f, max = 30f, step = 1f
     )
     public float pieceGap = 4f;
+
+    // ==================== Toggles ====================
 
     @Switch(
             title = "Show Labels",
             description = "Show Boots / Legs / Chest / Helm text above each bar",
             category = "Armor HUD",
-            subcategory = "Labels"
+            subcategory = "Toggles"
     )
     public boolean showLabels = true;
+
+    @Switch(
+            title = "Show Durability Bar",
+            description = "Show the durability bar for each armor piece",
+            category = "Armor HUD",
+            subcategory = "Toggles"
+    )
+    public boolean showDurabilityBar = true;
 
     @Switch(
             title = "Show Bottle Counts",
             description = "Show XP bottle count below each durability bar",
             category = "Armor HUD",
-            subcategory = "Labels"
+            subcategory = "Toggles"
     )
     public boolean showBottleCounts = true;
+
+    @Switch(
+            title = "Show Item Names",
+            description = "Show the item registry name (e.g. diamond_boots) below each bar",
+            category = "Armor HUD",
+            subcategory = "Toggles"
+    )
+    public boolean showItemNames = false;
+
+    @Switch(
+            title = "Show Durability Numbers",
+            description = "Show current/max durability as text (e.g. 321/450)",
+            category = "Armor HUD",
+            subcategory = "Toggles"
+    )
+    public boolean showDurabilityNumbers = false;
 
     @Switch(
             title = "Show Durability Percentage",
             description = "Show numeric durability percentage on the bar",
             category = "Armor HUD",
-            subcategory = "Labels"
+            subcategory = "Toggles"
     )
     public boolean showDurabilityPercent = false;
+
+    @Switch(
+            title = "Show Empty Slots",
+            description = "Show slots even when no armor is equipped",
+            category = "Armor HUD",
+            subcategory = "Toggles"
+    )
+    public boolean showEmptySlots = false;
+
+    @Switch(
+            title = "Show Bar Only When Damaged",
+            description = "Only draw the durability bar when the item has taken damage",
+            category = "Armor HUD",
+            subcategory = "Toggles"
+    )
+    public boolean showBarOnlyWhenDamaged = false;
+
+    // ==================== Colors ====================
+
+    @Dropdown(
+            title = "Bar Color Mode",
+            description = "Gradient (green→yellow→red based on damage) or custom single color",
+            category = "Armor HUD",
+            subcategory = "Colors"
+    )
+    public BarColorMode barColorMode = BarColorMode.GRADIENT;
+
+    @Color(
+            title = "Custom Bar Color",
+            description = "Fill color when Bar Color Mode is set to CUSTOM",
+            category = "Armor HUD",
+            subcategory = "Colors"
+    )
+    public int customBarColor = 0xFF55FF55;
 
     @Color(
             title = "Label Color",
@@ -83,6 +171,8 @@ public class HudConfig extends Config {
             subcategory = "Colors"
     )
     public int barBackgroundColor = 0xFF333333;
+
+    // ==================== Thresholds ====================
 
     @Slider(
             title = "Low Durability Threshold",
@@ -102,13 +192,7 @@ public class HudConfig extends Config {
     )
     public float mediumDurabilityThreshold = 40f;
 
-    @Switch(
-            title = "Show Bar Only When Damaged",
-            description = "Only draw the durability bar when the item has taken damage",
-            category = "Armor HUD",
-            subcategory = "Behavior"
-    )
-    public boolean showBarOnlyWhenDamaged = false;
+    // ==================== Behavior ====================
 
     @Switch(
             title = "Text Shadow",
