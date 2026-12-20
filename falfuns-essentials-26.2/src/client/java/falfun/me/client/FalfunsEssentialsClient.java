@@ -13,18 +13,12 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
     public void onInitializeClient() {
         new HudConfig();
 
-        BlockHighlightOverlay.register();
         ArmorHudOverlay.register();
         KbDisplacePopupOverlay.register();
+        BlockHighlightOverlay.register();
         KbDisplaceTracker.INSTANCE.reset();
         AutoClicker.INSTANCE.reset();
 
-        try {
-            new ArmorHudWrapper().register();
-            new KbDisplaceHudWrapper().register();
-            FalfunsEssentials.LOGGER.info("Registered HUDs with OneConfig editor");
-        } catch (Exception e) {
-            FalfunsEssentials.LOGGER.warn("OneConfig not available, HUDs will use default positions");
-        }
+        FalfunsEssentials.LOGGER.info("Falfun's Essentials initialized");
     }
 }

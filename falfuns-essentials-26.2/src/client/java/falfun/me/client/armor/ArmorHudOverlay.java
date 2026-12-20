@@ -1,7 +1,7 @@
 package falfun.me.client.armor;
 
-import falfun.me.client.ArmorHudWrapper;
 import falfun.me.client.HudConfig;
+import falfun.me.client.HudPosition;
 import falfun.me.client.mending.MendTracker;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
@@ -19,6 +19,7 @@ import net.minecraft.resources.Identifier;
  */
 public class ArmorHudOverlay implements HudElement {
     private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath("falfuns-essentials", "armor_hud");
+    public static final HudPosition POSITION = new HudPosition(10, 10);
 
     private static final int COLOR_GREEN  = 0xFF55FF55;
     private static final int COLOR_YELLOW = 0xFFFFAA00;
@@ -34,7 +35,7 @@ public class ArmorHudOverlay implements HudElement {
     public void extractRenderState(GuiGraphicsExtractor extractor, DeltaTracker deltaTracker) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null) return;
-        if (ArmorHudWrapper.POSITION.isHidden()) return;
+        if (POSITION.isHidden()) return;
 
         HudConfig cfg = HudConfig.INSTANCE;
         if (cfg == null) return;
@@ -43,10 +44,10 @@ public class ArmorHudOverlay implements HudElement {
         MendTracker.ArmorPiece[] armor = MendTracker.INSTANCE.getArmorData();
 
         float scale = cfg.hudScale;
-        int baseX = (int) ArmorHudWrapper.POSITION.getX();
-        int baseY = (int) ArmorHudWrapper.POSITION.getY();
+        int baseX = (int) POSITION.getX();
+        int baseY = (int) POSITION.getY();
 
-        if (cfg.orientation == HudConfig.Orientation.VERTICAL) {
+        if (cfg.armorOrientation == 1) {
             renderVertical(extractor, font, armor, baseX, baseY, scale, cfg);
         } else {
             renderHorizontal(extractor, font, armor, baseX, baseY, scale, cfg);
@@ -229,7 +230,7 @@ public class ArmorHudOverlay implements HudElement {
         int fillW = (int) (barW * (1.0f - pct));
         if (fillW > 0) {
             int fillColor;
-            if (cfg.barColorMode == HudConfig.BarColorMode.CUSTOM) {
+            if (cfg.barColorMode == 1) {
                 fillColor = cfg.customBarColor;
             } else {
                 float lowThresh = cfg.lowDurabilityThreshold / 100f;
@@ -243,7 +244,7 @@ public class ArmorHudOverlay implements HudElement {
     }
 
     private int getDurabilityTextColor(MendTracker.ArmorPiece piece, HudConfig cfg) {
-        if (cfg.barColorMode == HudConfig.BarColorMode.CUSTOM) {
+        if (cfg.barColorMode == 1) {
             return cfg.customBarColor;
         }
         float pct = piece.getDamagePercent();

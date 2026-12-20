@@ -1,7 +1,7 @@
 package falfun.me.client.kbdisplace;
 
 import falfun.me.client.HudConfig;
-import falfun.me.client.KbDisplaceHudWrapper;
+import falfun.me.client.HudPosition;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElement;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.DeltaTracker;
@@ -10,15 +10,9 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
-/**
- * KB Displace timing indicator — similar to jump reset mods.
- * Shows a persistent indicator when recently hit:
- * - Green ✓ + streak count for good hits
- * - Red ✗ (+offset) "N ticks" for bad hits
- * Fades over configurable duration.
- */
 public class KbDisplacePopupOverlay implements HudElement {
     private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath("falfuns-essentials", "kb_displace_popup");
+    public static final HudPosition POSITION = new HudPosition(10, 50);
 
     public static void register() {
         HudElementRegistry.addLast(HUD_ID, new KbDisplacePopupOverlay());
@@ -28,7 +22,7 @@ public class KbDisplacePopupOverlay implements HudElement {
     public void extractRenderState(GuiGraphicsExtractor extractor, DeltaTracker deltaTracker) {
         Minecraft client = Minecraft.getInstance();
         if (client.player == null) return;
-        if (KbDisplaceHudWrapper.POSITION.isHidden()) return;
+        if (POSITION.isHidden()) return;
 
         HudConfig cfg = HudConfig.INSTANCE;
         if (cfg == null) return;
@@ -37,8 +31,8 @@ public class KbDisplacePopupOverlay implements HudElement {
         if (!tracker.isRecentlyHit()) return;
 
         Font font = client.font;
-        int x = (int) KbDisplaceHudWrapper.POSITION.getX();
-        int y = (int) KbDisplaceHudWrapper.POSITION.getY();
+        int x = (int) POSITION.getX();
+        int y = (int) POSITION.getY();
 
         long elapsed = System.currentTimeMillis() - tracker.getLastHitTime();
         int alpha = (int) (255 * Math.max(0, 1.0f - (float) elapsed / cfg.fadeDurationMs));

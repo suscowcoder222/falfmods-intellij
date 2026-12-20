@@ -66,7 +66,7 @@ public class BlockHighlightOverlay {
         float alpha = cfg.blockHighlightOpacity / 100f;
 
         float lineWidth = cfg.blockHighlightWidth;
-        HudConfig.BlockHighlightMode mode = cfg.blockHighlightMode;
+        int mode = cfg.blockHighlightMode;
 
         // Set line width for outline rendering
         RenderSystem.lineWidth(lineWidth);
@@ -91,14 +91,14 @@ public class BlockHighlightOverlay {
             double ry2 = y2 - camY;
             double rz2 = z2 - camZ;
 
-            if (mode == HudConfig.BlockHighlightMode.OUTLINE || mode == HudConfig.BlockHighlightMode.BOTH) {
+            if (mode == 0 || mode == 2) {
                 VertexConsumer lineConsumer = consumers.getBuffer(RenderType.LINES);
                 WorldRenderer.renderLineBox(poseStack, lineConsumer,
                         rx1, ry1, rz1, rx2, ry2, rz2,
                         r, g, b, alpha);
             }
 
-            if (mode == HudConfig.BlockHighlightMode.FILLED || mode == HudConfig.BlockHighlightMode.BOTH) {
+            if (mode == 1 || mode == 2) {
                 VertexConsumer fillConsumer = consumers.getBuffer(RenderType.TRANSLUCENT);
                 renderFilledBox(fillConsumer, poseStack.last().pose(),
                         (float) rx1, (float) ry1, (float) rz1,

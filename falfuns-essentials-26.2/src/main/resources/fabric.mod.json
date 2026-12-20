@@ -29,11 +29,6 @@
 		"fabricloader": ">=0.20.1",
 		"minecraft": "~26.2",
 		"java": ">=25",
-		"fabric-api": "*",
-		"fabric-language-kotlin": ">=1.14.0",
-		"oneconfig": ">=1.12.0"
-	},
-	"suggests": {
-		"modmenu": "*"
+		"fabric-api": "*"
 	}
 }
