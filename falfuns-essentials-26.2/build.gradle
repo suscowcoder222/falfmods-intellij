@@ -33,7 +33,7 @@ dependencies {
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
 	// OneConfig for OneClient HUD editor integration
-	implementation "org.polyfrost.oneconfig:${project.minecraft_version}-fabric:${project.oneconfig_version}"
+	compileOnly "org.polyfrost.oneconfig:${project.minecraft_version}-fabric:${project.oneconfig_version}"
 }
 
 processResources {
