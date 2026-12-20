@@ -299,6 +299,64 @@ public class HudConfig extends Config {
     )
     public int powerModeKey = 0;
 
+    // ==================== Block Highlight ====================
+
+    public enum BlockHighlightMode {
+        OUTLINE,
+        FILLED,
+        BOTH
+    }
+
+    @Switch(
+            title = "Block Highlight",
+            description = "Highlight the block you are looking at with a custom outline",
+            category = "Block Highlight",
+            subcategory = "Behavior"
+    )
+    public boolean blockHighlightEnabled = true;
+
+    @Color(
+            title = "Highlight Color",
+            description = "Color of the block highlight outline",
+            category = "Block Highlight",
+            subcategory = "Appearance"
+    )
+    public int blockHighlightColor = 0xFFFF5555;
+
+    @Slider(
+            title = "Line Width",
+            description = "Thickness of the outline lines",
+            category = "Block Highlight",
+            subcategory = "Appearance",
+            min = 1f, max = 5f, step = 1f
+    )
+    public float blockHighlightWidth = 2f;
+
+    @Switch(
+            title = "Show Through Walls",
+            description = "Show the highlight even when the block is occluded",
+            category = "Block Highlight",
+            subcategory = "Behavior"
+    )
+    public boolean blockHighlightThroughWalls = false;
+
+    @Dropdown(
+            title = "Render Mode",
+            description = "OUTLINE = wireframe, FILLED = translucent fill, BOTH = wireframe + fill",
+            category = "Block Highlight",
+            subcategory = "Appearance"
+    )
+    public BlockHighlightMode blockHighlightMode = BlockHighlightMode.OUTLINE;
+
+    @Slider(
+            title = "Opacity",
+            description = "Opacity of the highlight (0 = invisible, 100 = fully opaque)",
+            category = "Block Highlight",
+            subcategory = "Appearance",
+            min = 0f, max = 100f, step = 1f
+    )
+    public float blockHighlightOpacity = 100f;
+
     public HudConfig() {
         super("falfuns-essentials.json", "Falfun's Essentials", Category.QOL);
         INSTANCE = this;
