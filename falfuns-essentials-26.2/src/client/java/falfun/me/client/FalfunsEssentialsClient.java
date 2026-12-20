@@ -8,6 +8,7 @@ import falfun.me.client.blockhighlight.BlockHighlightOverlay;
 import falfun.me.client.kbdisplace.KbDisplaceHudWrapper;
 import falfun.me.client.kbdisplace.KbDisplacePopupOverlay;
 import falfun.me.client.kbdisplace.KbDisplaceTracker;
+import falfun.me.client.mending.MendIqOverlay;
 import net.fabricmc.api.ClientModInitializer;
 
 public class FalfunsEssentialsClient implements ClientModInitializer {
@@ -16,6 +17,7 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
         new HudConfig();
 
         ArmorHudOverlay.register();
+        MendIqOverlay.register();
         BlockHighlightOverlay.register();
         KbDisplacePopupOverlay.register();
         KbDisplaceTracker.INSTANCE.reset();
@@ -30,6 +32,7 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
     private void registerOneConfigWrappers() {
         try {
             new ArmorHudWrapper().register();
+            new MendIqHudWrapper().register();
             new KbDisplaceHudWrapper().register();
             FalfunsEssentials.LOGGER.info("Registered OneConfig HUD wrappers");
         } catch (NoClassDefFoundError | Exception e) {
