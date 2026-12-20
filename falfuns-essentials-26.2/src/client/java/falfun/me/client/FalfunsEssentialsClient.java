@@ -4,7 +4,7 @@ import falfun.me.FalfunsEssentials;
 import falfun.me.client.armor.ArmorHudOverlay;
 import falfun.me.client.armor.ArmorHudWrapper;
 import falfun.me.client.autoclicker.AutoClicker;
-import falfun.me.client.blockhighlight.BlockHighlightOverlay;
+
 import falfun.me.client.kbdisplace.KbDisplaceHudWrapper;
 import falfun.me.client.kbdisplace.KbDisplacePopupOverlay;
 import falfun.me.client.kbdisplace.KbDisplaceTracker;
@@ -18,7 +18,6 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
 
         ArmorHudOverlay.register();
         MendIqOverlay.register();
-        BlockHighlightOverlay.register();
         KbDisplacePopupOverlay.register();
         KbDisplaceTracker.INSTANCE.reset();
         AutoClicker.INSTANCE.reset();
