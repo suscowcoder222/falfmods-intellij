@@ -4,8 +4,7 @@
 	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"AttackDetectMixin",
-		"ClientTickMixin",
-		"PistonInteractMixin"
+		"ClientTickMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
