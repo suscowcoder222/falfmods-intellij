@@ -10,8 +10,13 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
+/**
+ * KB Displace popup overlay.
+ * Shows flick-to-hit timing: green for success, red for failure,
+ * with tick slowness readout (e.g. "+2t").
+ */
 public class KbDisplacePopupOverlay implements HudElement {
-    private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath("falfuns-essentials", "kb_displace_popup");
+    private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath("falfuns-essentials", "kb_displace");
     public static final HudPosition POSITION = new HudPosition(10, 50);
 
     public static void register() {
@@ -24,27 +29,43 @@ public class KbDisplacePopupOverlay implements HudElement {
         if (client.player == null) return;
         if (POSITION.isHidden()) return;
 
+        KbDisplaceTracker tracker = KbDisplaceTracker.INSTANCE;
+        if (tracker.getState() != KbDisplaceTracker.State.DISPLAYING) return;
+
         HudConfig cfg = HudConfig.INSTANCE;
         if (cfg == null) return;
 
-        KbDisplaceTracker tracker = KbDisplaceTracker.INSTANCE;
-        if (!tracker.isRecentlyHit()) return;
-
         Font font = client.font;
-        int x = (int) POSITION.getX();
-        int y = (int) POSITION.getY();
+        float scale = cfg.fontScale;
 
-        long elapsed = System.currentTimeMillis() - tracker.getLastHitTime();
-        int alpha = (int) (255 * Math.max(0, 1.0f - (float) elapsed / cfg.fadeDurationMs));
-        if (alpha <= 4) return;
+        boolean success = tracker.wasLastAttemptSuccess();
+        int ticksSlow = tracker.getLastTicksSlow();
+        int flickTicks = tracker.getLastFlickToHitTicks();
 
-        int colorAlpha = (alpha << 24) & 0xFF000000;
-        int offset = tracker.getLastHitOffset();
-        String text = (offset > 0 ? "+" : "") + offset;
-        int textColor = colorAlpha | (tracker.wasLastHitGood()
-            ? (cfg.goodHitColor & 0x00FFFFFF)
-            : (cfg.badHitColor & 0x00FFFFFF));
+        int color = success ? cfg.goodHitColor : cfg.badHitColor;
+        String label = success ? "KB" : "MISS";
+        String timing;
 
-        extractor.text(font, text, x, y, textColor, cfg.kbTextShadow);
+        if (ticksSlow == 0) {
+            timing = "+0t";
+        } else {
+            timing = "+" + ticksSlow + "t";
+        }
+
+        // Build display text
+        String displayText = label + " " + timing;
+
+        int baseX = (int) POSITION.getX();
+        int baseY = (int) POSITION.getY();
+
+        // Draw background
+        int textWidth = font.width(displayText);
+        int pad = (int)(2 * scale);
+        extractor.fill(baseX - pad, baseY - pad,
+            baseX + textWidth + pad * 2, baseY + (int)(10 * scale) + pad * 2,
+            0x88000000);
+
+        // Draw text
+        extractor.text(font, displayText, baseX, baseY, color, cfg.kbTextShadow);
     }
 }

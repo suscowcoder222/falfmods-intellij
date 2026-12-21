@@ -16,7 +16,7 @@ public class KbDisplaceHudWrapper implements OneConfigHudWrapper {
     private float scale = 1.0f;
     private float scaledWidth = 120f;
     private float scaledHeight = 16f;
-    private boolean hidden = false;
+    private boolean hidden = true;
 
     @Override
     public String getId() { return id; }

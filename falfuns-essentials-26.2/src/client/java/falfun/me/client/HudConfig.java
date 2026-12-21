@@ -60,6 +60,9 @@ public class HudConfig {
     public int badHitColor = 0xFFFF5555;
     public float fontScale = 1.0f;
     public boolean kbTextShadow = true;
+    public float minFlickDegrees = 15f;
+    public int attemptWindowTicks = 8;
+    public int idealTicks = 2;
 
     // ==================== Auto Clicker ====================
     public boolean autoClickerEnabled = false;
