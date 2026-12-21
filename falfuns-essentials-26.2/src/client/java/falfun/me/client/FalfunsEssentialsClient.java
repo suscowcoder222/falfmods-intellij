@@ -5,7 +5,6 @@ import falfun.me.client.armor.ArmorHudOverlay;
 import falfun.me.client.armor.ArmorHudWrapper;
 import falfun.me.client.autoclicker.AutoClicker;
 
-import falfun.me.client.kbdisplace.KbDisplaceHudWrapper;
 import falfun.me.client.kbdisplace.KbDisplacePopupOverlay;
 import falfun.me.client.kbdisplace.KbDisplaceTracker;
 import falfun.me.client.mending.MendIqOverlay;
@@ -32,7 +31,6 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
         try {
             new ArmorHudWrapper().register();
             new MendIqHudWrapper().register();
-            new KbDisplaceHudWrapper().register();
             FalfunsEssentials.LOGGER.info("Registered OneConfig HUD wrappers");
         } catch (NoClassDefFoundError | Exception e) {
             FalfunsEssentials.LOGGER.warn("OneConfig not present — HUD editor unavailable");

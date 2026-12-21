@@ -12,12 +12,9 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.resources.Identifier;
 
 /**
- * CleanArmor-style armor HUD overlay.
- * Renders a compact row of 4 armor pieces (boots → helmet):
- * - Colored 16x16 box per slot (armor-type tint)
- * - Durability bar (green → yellow → red) below each box
- * - Numerical durability text below each bar
- * No labels, no item names, no bottle counts.
+ * Clean Armor HUD — full implementation matching Clean Armor mod features.
+ * Renders armor pieces, hand slots, durability bars, and text with
+ * extensive customization options from HudConfig.
  */
 public class ArmorHudOverlay implements HudElement {
     private static final Identifier HUD_ID = Identifier.fromNamespaceAndPath("falfuns-essentials", "armor_hud");
@@ -31,11 +28,10 @@ public class ArmorHudOverlay implements HudElement {
         0xFFFF8888  // helm
     };
 
-    private static final int COLOR_GREEN  = 0xFF55FF55;
-    private static final int COLOR_YELLOW = 0xFFFFAA00;
-    private static final int COLOR_RED    = 0xFFFF5555;
     private static final int COLOR_BG     = 0xFF333333;
     private static final int COLOR_TEXT   = 0xFFFFFFFF;
+
+    private long warningStartTime = 0;
 
     public static void register() {
         HudElementRegistry.addLast(HUD_ID, new ArmorHudOverlay());
@@ -48,7 +44,10 @@ public class ArmorHudOverlay implements HudElement {
         if (POSITION.isHidden()) return;
 
         HudConfig cfg = HudConfig.INSTANCE;
-        if (cfg == null) return;
+        if (cfg == null || !cfg.armorEnabled) return;
+
+        // Hide in spectator
+        if (cfg.hideInSpectator && client.player.isSpectator()) return;
 
         Font font = client.font;
         MendTracker.ArmorPiece[] armor = MendTracker.INSTANCE.getArmorData();
@@ -56,44 +55,163 @@ public class ArmorHudOverlay implements HudElement {
         float scale = cfg.hudScale;
         int baseX = (int) POSITION.getX();
         int baseY = (int) POSITION.getY();
+        float rotation = cfg.rotationDeg;
 
         int boxSize = Math.max(8, (int) (16 * scale));
+        int barH   = Math.max(2, (int) (cfg.barHeight * scale));
+        int gap    = Math.max(1, (int) (cfg.slotSpacing * scale));
+        int pad    = Math.max(1, (int) (cfg.slotPadding * scale));
         int barW   = Math.max(16, (int) (32 * scale));
-        int barH   = Math.max(2, (int) (4 * scale));
-        int gap    = Math.max(2, (int) (4 * scale));
-        int pad    = Math.max(1, (int) (2 * scale));
 
+        boolean horizontal = cfg.armorOrientation == 0;
+
+        // Track which slots to show
+        boolean[] showSlot = {
+            cfg.showBoots,       // 0 = boots
+            cfg.showLeggings,    // 1 = legs
+            cfg.showChestplate,  // 2 = chest
+            cfg.showHelmet       // 3 = helm
+        };
+
+        // Collect visible slots
+        java.util.List<Integer> visibleSlots = new java.util.ArrayList<>();
         for (int i = 0; i < 4; i++) {
-            int cx = baseX + i * (barW + gap);
-            boolean equipped = armor[i] != null && armor[i].isEquipped();
+            if (showSlot[i]) visibleSlots.add(i);
+        }
+        if (cfg.showMainhand) visibleSlots.add(4);
+        if (cfg.showOffhand) visibleSlots.add(5);
 
-            // --- Colored box (armor icon area) ---
-            int bx = cx + (barW - boxSize) / 2;
-            extractor.fill(bx, baseY, bx + boxSize, baseY + boxSize,
-                equipped ? SLOT_COLORS[i] : COLOR_BG);
+        // Draw background if enabled
+        if (cfg.itemBackground) {
+            int totalW = horizontal ? visibleSlots.size() * (barW + gap) - gap : barW + pad * 2;
+            int totalH = horizontal ? boxSize + pad + barH + (cfg.durabilityMode < 3 ? 10 : 0) + pad
+                                    : visibleSlots.size() * (boxSize + pad + barH + (cfg.durabilityMode < 3 ? 10 : 0) + gap) - gap;
+            if (!horizontal) {
+                totalW = barW + pad * 2;
+                totalH = 0;
+                for (int si = 0; si < visibleSlots.size(); si++) {
+                    totalH += boxSize + pad + barH + 10 + gap;
+                }
+                totalH -= gap;
+            }
+            int bgColor = (COLOR_BG & 0x00FFFFFF) | ((int)(cfg.backgroundOpacity * 255) << 24);
+            if (!cfg.vanillaStyle) {
+                extractor.fill(baseX - pad, baseY - pad, baseX + totalW + pad, baseY + totalH + pad, bgColor);
+            }
+        }
+
+        for (int vi = 0; vi < visibleSlots.size(); vi++) {
+            int si = visibleSlots.get(vi);
+            boolean isHand = si >= 4;
+            int cx, cy;
+
+            if (horizontal) {
+                cx = baseX + vi * (barW + gap);
+                cy = baseY;
+            } else {
+                cx = baseX;
+                int yOff = 0;
+                for (int j = 0; j < vi; j++) {
+                    yOff += boxSize + pad + barH + 10 + gap;
+                }
+                cy = baseY + yOff;
+            }
+
+            // Get item data
+            boolean equipped = false;
+            String durText = "";
+            float pct = 0f;
+            int maxDmg = 0, curDmg = 0;
+
+            if (isHand) {
+                var stack = si == 4 ? client.player.getMainHandItem() : client.player.getOffhandItem();
+                if (!stack.isEmpty()) {
+                    equipped = true;
+                    maxDmg = stack.getMaxDamage();
+                    curDmg = stack.getDamageValue();
+                    pct = maxDmg > 0 ? (float) curDmg / maxDmg : 0;
+                    durText = si == 4 ? "Main" : "Off";
+                }
+            } else if (si < 4 && armor != null && armor[si] != null && armor[si].isEquipped()) {
+                equipped = true;
+                maxDmg = armor[si].maxDamage();
+                curDmg = armor[si].currentDamage();
+                pct = armor[si].getDamagePercent();
+                durText = armor[si].itemName() != null ? armor[si].itemName() : "";
+            }
+
+            // --- Colored box (slot background) ---
+            int boxColor = equipped ? (isHand ? 0xFFAAAAAA : SLOT_COLORS[si]) : 0x55FFFFFF;
+            extractor.fill(cx, cy, cx + boxSize, cy + boxSize, boxColor);
 
             if (!equipped) continue;
 
-            // --- Durability bar ---
-            int barY = baseY + boxSize + pad;
-            extractor.fill(cx, barY, cx + barW, barY + barH, COLOR_BG);
+            // Durability text
+            int durDispMode = cfg.durabilityMode;
+            String dispText = "";
+            int textColor = COLOR_TEXT;
 
-            float pct = armor[i].getDamagePercent();
-            int fillW = (int) (barW * (1.0f - pct));
-            if (fillW > 0) {
-                int barColor;
-                if (pct > 0.7f)      barColor = COLOR_RED;
-                else if (pct > 0.4f) barColor = COLOR_YELLOW;
-                else                 barColor = COLOR_GREEN;
-                extractor.fill(cx, barY, cx + fillW, barY + barH, barColor);
+            if (durDispMode == 0) { // %
+                dispText = (int)((1.0f - pct) * 100) + "%";
+            } else if (durDispMode == 1) { // numeric (current)
+                dispText = String.valueOf(maxDmg - curDmg);
+            } else if (durDispMode == 2) { // ratio
+                dispText = (maxDmg - curDmg) + "/" + maxDmg;
             }
 
-            // --- Numerical durability ---
-            String text = (armor[i].maxDamage() - armor[i].currentDamage())
-                + "/" + armor[i].maxDamage();
-            int tx = cx + (barW - font.width(text)) / 2;
-            int textY = barY + barH + 1;
-            extractor.text(font, text, tx, textY, COLOR_TEXT, true);
+            // Dynamic color thresholds
+            int healthPct = (int)((1.0f - pct) * 100);
+            if (healthPct <= cfg.lowDurabilityThreshold && healthPct <= cfg.mediumDurabilityThreshold) {
+                textColor = cfg.lowDurabilityColor;
+            } else if (healthPct <= cfg.mediumDurabilityThreshold) {
+                textColor = cfg.mediumDurabilityColor;
+            } else {
+                textColor = cfg.highDurabilityColor;
+            }
+
+            // Low durability warning (blink)
+            boolean showWarning = false;
+            if (cfg.lowDuraWarning && healthPct <= cfg.warningThreshold) {
+                long now = System.currentTimeMillis();
+                if (warningStartTime == 0) warningStartTime = now;
+                long elapsed = now - warningStartTime;
+                long cycleMs = (long)(cfg.warningInterval * 1000f);
+                if (cycleMs > 0 && (elapsed / cycleMs) % 2 == 0) {
+                    showWarning = true;
+                }
+                if (elapsed > cycleMs * cfg.warningIterations * 2) {
+                    warningStartTime = 0;
+                }
+            } else {
+                warningStartTime = 0;
+            }
+
+            // --- Durability bar ---
+            int barY = cy + boxSize + pad;
+            if (cfg.showDurabilityBar && !(cfg.hideAtFullDurability && curDmg == 0)) {
+                extractor.fill(cx, barY, cx + barW, barY + barH, cfg.barBackgroundColor);
+                int fillW = (int) (barW * (1.0f - pct));
+                if (fillW > 0) {
+                    int barColor = cfg.highDurabilityColor;
+                    if (healthPct <= cfg.lowDurabilityThreshold) barColor = cfg.lowDurabilityColor;
+                    else if (healthPct <= cfg.mediumDurabilityThreshold) barColor = cfg.mediumDurabilityColor;
+                    extractor.fill(cx, barY, cx + fillW, barY + barH, barColor);
+                }
+            }
+
+            // --- Durability text ---
+            if (durDispMode < 3 && !dispText.isEmpty()) {
+                int textY = barY + barH + 1;
+                int tx = cx + (barW - font.width(dispText)) / 2;
+                int finalColor = showWarning ? 0xFFFF0000 : textColor;
+                extractor.text(font, dispText, tx, textY, finalColor, true);
+            }
+
+            // --- Hand slot label ---
+            if (isHand) {
+                int labelY = barY + barH + (durDispMode < 3 ? 11 : 1);
+                extractor.text(font, durText, cx + (barW - font.width(durText)) / 2, labelY, COLOR_TEXT, true);
+            }
         }
     }
 }

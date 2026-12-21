@@ -3,32 +3,54 @@ package falfun.me.client;
 /**
  * Configuration for Falfun's Essentials HUDs and features.
  * All fields are public instance fields read by the HUD overlays via {@link #INSTANCE}.
- * When OneConfig is present at runtime, these are surfaced through its GUI.
  */
 public class HudConfig {
     public static HudConfig INSTANCE;
 
-    // ==================== Armor HUD ====================
-    public float barWidth = 40f;
-    public float barHeight = 5f;
-    public float pieceGap = 4f;
+    // ==================== Armor HUD — Layout ====================
+    public boolean armorEnabled = true;
+    public int armorOrientation = 0; // 0=horizontal, 1=vertical
     public float hudScale = 1.0f;
-    public boolean showLabels = true;
-    public boolean showBottleCounts = true;
-    public boolean showItemNames = false;
+    public float rotationDeg = 0f;
+    public float slotSpacing = 4f;
+    public float slotPadding = 2f;
+
+    // Armor slot toggles
+    public boolean showHelmet = true;
+    public boolean showChestplate = true;
+    public boolean showLeggings = true;
+    public boolean showBoots = true;
+
+    // Background & outline
+    public boolean itemBackground = true;
+    public float backgroundOpacity = 0.5f;
+    public boolean vanillaStyle = false;
+
+    // ==================== Armor HUD — Durability ====================
+    public int durabilityMode = 0; // 0=%, 1=numeric, 2=ratio, 3=hidden
     public boolean showDurabilityBar = true;
-    public boolean showDurabilityNumbers = false;
-    public boolean showDurabilityPercent = false;
-    public boolean showEmptySlots = false;
-    public boolean showBarOnlyWhenDamaged = false;
-    public boolean armorTextShadow = true;
-    public int labelColor = 0xFFFFFFFF;
-    public int barBackgroundColor = 0xFF333333;
-    public int customBarColor = 0xFF55FF55;
+    public boolean hideAtFullDurability = false;
     public float lowDurabilityThreshold = 70f;
     public float mediumDurabilityThreshold = 40f;
-    public int armorOrientation = 0; // 0=horizontal, 1=vertical
-    public int barColorMode = 0; // 0=gradient, 1=custom
+    public int lowDurabilityColor = 0xFFFF5555;
+    public int mediumDurabilityColor = 0xFFFFAA00;
+    public int highDurabilityColor = 0xFF55FF55;
+    public int barBackgroundColor = 0xFF333333;
+    public float barHeight = 4f;
+
+    // ==================== Armor HUD — Hand Slots ====================
+    public boolean showMainhand = false;
+    public boolean showOffhand = false;
+
+    // ==================== Armor HUD — Warnings ====================
+    public boolean lowDuraWarning = true;
+    public float warningThreshold = 20f;
+    public float warningInterval = 10f;
+    public int warningIterations = 3;
+
+    // ==================== Armor HUD — Extras ====================
+    public boolean hideVanillaArmor = false;
+    public boolean hideInSpectator = true;
 
     // ==================== KB Displace ====================
     public float fadeDurationMs = 2000f;

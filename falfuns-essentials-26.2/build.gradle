@@ -48,6 +48,12 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
 }
 
+// Prevent "Failed to clean up stale outputs" on Windows
+// Run `gradlew clean build` instead of `gradlew build` to avoid stale output errors
+tasks.withType(JavaCompile).configureEach {
+	outputs.doNotCacheIf("Windows") { true }
+}
+
 java {
 	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task
 	// if it is present.
