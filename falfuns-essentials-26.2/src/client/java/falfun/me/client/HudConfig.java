@@ -74,6 +74,10 @@ public class HudConfig {
     // ==================== No Block Break Particles ====================
     public boolean noBreakParticles = false;
 
+    // ==================== Redstone / 0-Tick QoL ====================
+    public boolean autoDownHopper = false;
+    public boolean autoTopSlab = false;
+
     public HudConfig() {
         INSTANCE = this;
     }

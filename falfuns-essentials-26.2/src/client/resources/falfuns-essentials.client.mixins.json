@@ -3,6 +3,8 @@
 	"package": "falfun.me.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AutoHopperMixin",
+		"AutoTopSlabMixin",
 		"ClientTickMixin",
 		"NoBreakParticlesMixin",
 		"PistonInteractMixin"
