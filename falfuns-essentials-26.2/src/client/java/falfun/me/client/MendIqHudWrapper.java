@@ -16,7 +16,7 @@ public class MendIqHudWrapper implements OneConfigHudWrapper {
     private float scale = 1.0f;
     private float scaledWidth = 128f;
     private float scaledHeight = 28f;
-    private boolean hidden = false;
+    private boolean hidden = true;
 
     @Override
     public String getId() { return id; }

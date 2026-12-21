@@ -1,6 +1,8 @@
 package falfun.me.client.kbdisplace;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.phys.EntityHitResult;
+import net.minecraft.world.phys.HitResult;
 
 /**
  * Tracks attack timing for KB displacement feedback.
@@ -49,12 +51,16 @@ public class KbDisplaceTracker {
     public void tick() {
         ticksSinceLastAttack++;
 
-        // Detect attack key press without mixin
+        // Detect entity attack only (not block breaking)
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && mc.options != null) {
             boolean isDown = mc.options.keyAttack.isDown();
             if (isDown && !wasKeyDown) {
-                onAttack();
+                // Only count as attack if targeting an entity, not a block
+                HitResult hit = mc.hitResult;
+                if (hit != null && hit.getType() == HitResult.Type.ENTITY) {
+                    onAttack();
+                }
             }
             wasKeyDown = isDown;
         }

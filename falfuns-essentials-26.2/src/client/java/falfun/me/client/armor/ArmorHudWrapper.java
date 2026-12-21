@@ -16,7 +16,7 @@ public class ArmorHudWrapper implements OneConfigHudWrapper {
     private float scale = 1.0f;
     private float scaledWidth = 152f;
     private float scaledHeight = 36f;
-    private boolean hidden = false;
+    private boolean hidden = true;
 
     @Override
     public String getId() { return id; }
