@@ -1,8 +1,10 @@
 package falfun.me.client.kbdisplace;
 
+import net.minecraft.client.Minecraft;
+
 /**
  * Tracks attack timing for KB displacement feedback.
- * Minecraft gives 10 ticks of hurt resistance after a hit.
+ * Detects attacks by checking the attack key state each tick — no mixin needed.
  * Optimal KB displacement = hitting at tick 10 (exactly when i-frames end).
  */
 public class KbDisplaceTracker {
@@ -20,6 +22,7 @@ public class KbDisplaceTracker {
     private long lastHitTime = 0;
     private int lastNTicks = 0;
     private boolean validDisplacement = false;
+    private boolean wasKeyDown = false;
 
     private static final long RECENT_HIT_DURATION_MS = 2500;
 
@@ -45,6 +48,16 @@ public class KbDisplaceTracker {
 
     public void tick() {
         ticksSinceLastAttack++;
+
+        // Detect attack key press without mixin
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null && mc.options != null) {
+            boolean isDown = mc.options.keyAttack.isDown();
+            if (isDown && !wasKeyDown) {
+                onAttack();
+            }
+            wasKeyDown = isDown;
+        }
     }
 
     public int getTicksSinceLastAttack() {
@@ -94,5 +107,6 @@ public class KbDisplaceTracker {
         lastHitTime = 0;
         lastNTicks = 0;
         validDisplacement = false;
+        wasKeyDown = false;
     }
 }
