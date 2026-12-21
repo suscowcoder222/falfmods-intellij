@@ -68,6 +68,9 @@ public class HudConfig {
     // ==================== Power Mode ====================
     public boolean powerModeEnabled = false;
 
+    // ==================== No Block Break Particles ====================
+    public boolean noBreakParticles = false;
+
     public HudConfig() {
         INSTANCE = this;
     }
