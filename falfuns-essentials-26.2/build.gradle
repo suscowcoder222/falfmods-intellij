@@ -48,17 +48,8 @@ tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
 }
 
-// Windows stale-output workaround: force processResources to delete and recreate its output dir
-processResources {
-	doFirst {
-		delete destinationDirectory
-	}
-}
-
-tasks.register("cleanBuild") {
-	dependsOn(clean)
-	finalizedBy(build)
-}
+// Windows stale-output workaround: build outside OneDrive to avoid file locks
+buildDir = file("${System.getProperty('user.home')}/.gradle/falfuns-essentials-build")
 
 
 
