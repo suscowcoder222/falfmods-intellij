@@ -29,10 +29,10 @@ public class MendTracker {
     };
 
     private ArmorPiece[] lastArmorData = new ArmorPiece[] {
-        new ArmorPiece(null, 0, 0, 0, false),
-        new ArmorPiece(null, 0, 0, 0, false),
-        new ArmorPiece(null, 0, 0, 0, false),
-        new ArmorPiece(null, 0, 0, 0, false)
+        new ArmorPiece(null, 0, 0, 0, 0, false),
+        new ArmorPiece(null, 0, 0, 0, 0, false),
+        new ArmorPiece(null, 0, 0, 0, 0, false),
+        new ArmorPiece(null, 0, 0, 0, 0, false)
     };
     private int tickCounter = 5; // force refresh on first call
 
@@ -61,7 +61,7 @@ public class MendTracker {
         for (int i = 0; i < 4; i++) {
             ItemStack stack = player.getItemBySlot(ARMOR_SLOTS[i]);
             if (stack.isEmpty()) {
-                lastArmorData[i] = new ArmorPiece(null, 0, 0, 0, false);
+                lastArmorData[i] = new ArmorPiece(null, 0, 0, 0, 0, false);
                 continue;
             }
 
@@ -82,8 +82,10 @@ public class MendTracker {
             }
 
             int bottlesNeeded = 0;
+            int bottlesWorstCase = 0;
             if (hasMending && damageToRepair > 0) {
                 bottlesNeeded = (int) Math.ceil(damageToRepair / AVG_DURABILITY_PER_BOTTLE);
+                bottlesWorstCase = (int) Math.ceil(damageToRepair / 6.0); // min 3 XP × 2 durability
             }
 
             String itemName = "?";
@@ -94,7 +96,7 @@ public class MendTracker {
                 itemName = "?";
             }
 
-            lastArmorData[i] = new ArmorPiece(itemName, maxDamage, currentDamage, bottlesNeeded, hasMending);
+            lastArmorData[i] = new ArmorPiece(itemName, maxDamage, currentDamage, bottlesNeeded, bottlesWorstCase, hasMending);
         }
     }
 
@@ -103,6 +105,7 @@ public class MendTracker {
         int maxDamage,
         int currentDamage,
         int bottlesNeeded,
+        int bottlesWorstCase,
         boolean hasMending
     ) {
         public float getDamagePercent() {
