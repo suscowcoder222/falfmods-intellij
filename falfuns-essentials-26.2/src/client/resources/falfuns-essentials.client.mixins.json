@@ -6,10 +6,12 @@
 		"AutoHopperMixin",
 		"AutoTopSlabMixin",
 		"ClientTickMixin",
+		"InstantShieldMixin",
 		"InstantSoundMixin",
 		"NoBreakParticlesMixin",
-		"SmoothEquipMixin",
-		"PistonInteractMixin"
+		"PistonInteractMixin",
+		"SmoothAttackMixin",
+		"SmoothEquipMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
