@@ -8,6 +8,7 @@
 		"ClientTickMixin",
 		"InstantSoundMixin",
 		"NoBreakParticlesMixin",
+		"SmoothEquipMixin",
 		"PistonInteractMixin"
 	],
 	"injectors": {
