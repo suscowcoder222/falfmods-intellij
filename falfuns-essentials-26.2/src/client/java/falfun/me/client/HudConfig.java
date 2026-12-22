@@ -53,6 +53,7 @@ public class HudConfig {
     public boolean hideInSpectator = true;
 
     // ==================== KB Displace ====================
+    public boolean kbDisplaceEnabled = true;
     public float fadeDurationMs = 2000f;
     public boolean showOnGoodHit = true;
     public boolean showOffsetOnBadHit = true;
@@ -77,6 +78,17 @@ public class HudConfig {
     // ==================== Redstone / 0-Tick QoL ====================
     public boolean autoDownHopper = false;
     public boolean autoTopSlab = false;
+
+    // ==================== Cookie Spear Mace Optimizer ====================
+    public boolean smoothSpearLunge = false;
+    public boolean smoothSpearEquip = false;
+    public boolean instantLungeSound = false;
+    public boolean smoothMaceEquip = false;
+    public boolean smoothMaceSwing = false;
+    public boolean smoothAxeEquip = false;
+    public boolean smoothShieldDisable = false;
+    public boolean instantShieldDisable = false;
+    public boolean instantShieldMaceSounds = false;
 
     public HudConfig() {
         INSTANCE = this;

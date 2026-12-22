@@ -33,7 +33,7 @@ public class KbDisplacePopupOverlay implements HudElement {
         if (tracker.getState() != KbDisplaceTracker.State.DISPLAYING) return;
 
         HudConfig cfg = HudConfig.INSTANCE;
-        if (cfg == null) return;
+        if (cfg == null || !cfg.kbDisplaceEnabled) return;
 
         Font font = client.font;
         float scale = cfg.fontScale;

@@ -70,6 +70,11 @@ public class KbDisplaceTracker {
         if (mc.player == null || mc.options == null) return;
 
         HudConfig cfg = HudConfig.INSTANCE;
+        if (cfg == null || !cfg.kbDisplaceEnabled) {
+            // Reset state when disabled
+            if (state != State.IDLE) reset();
+            return;
+        }
         float minFlick = cfg != null ? cfg.minFlickDegrees : MIN_FLICK_DEGREES;
         int attemptWindow = cfg != null ? cfg.attemptWindowTicks : ATTEMPT_WINDOW_TICKS;
         int idealTicks = cfg != null ? cfg.idealTicks : IDEAL_TICKS;
