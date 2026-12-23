@@ -15,15 +15,20 @@ import org.lwjgl.glfw.GLFW;
 
 public class FalfunsEssentialsClient implements ClientModInitializer {
     public static KeyMapping noRedstoneDropsKey;
+    public static KeyMapping toggleHudsKey;
 
     @Override
     public void onInitializeClient() {
         new HudConfig();
 
-        // Register keybinds — use vanilla KeyMapping constructor
-        // In 26.2, KeyMapping takes (String name, Category category, int keyCode)
+        // Register keybinds
         noRedstoneDropsKey = new KeyMapping(
             "key.falfuns-essentials.noRedstoneDrops",
+            KeyMapping.Category.MISC,
+            GLFW.GLFW_KEY_UNKNOWN
+        );
+        toggleHudsKey = new KeyMapping(
+            "key.falfuns-essentials.toggleHuds",
             KeyMapping.Category.MISC,
             GLFW.GLFW_KEY_UNKNOWN
         );
