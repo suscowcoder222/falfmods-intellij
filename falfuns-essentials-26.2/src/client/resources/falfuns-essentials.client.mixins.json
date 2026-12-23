@@ -11,7 +11,8 @@
 		"NoBreakParticlesMixin",
 		"PistonInteractMixin",
 		"SmoothAttackMixin",
-		"SmoothEquipMixin"
+		"SmoothEquipMixin",
+		"SmoothShieldMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
