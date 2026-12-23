@@ -16,6 +16,7 @@ import org.lwjgl.glfw.GLFW;
 public class FalfunsEssentialsClient implements ClientModInitializer {
     public static KeyMapping noRedstoneDropsKey;
     public static KeyMapping toggleHudsKey;
+    public static KeyMapping openConfigKey;
 
     @Override
     public void onInitializeClient() {
@@ -24,13 +25,18 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
         // Register keybinds
         noRedstoneDropsKey = new KeyMapping(
             "key.falfuns-essentials.noRedstoneDrops",
-            KeyMapping.Category.MISC,
-            GLFW.GLFW_KEY_UNKNOWN
+            GLFW.GLFW_KEY_UNKNOWN,
+            KeyMapping.Category.MISC
         );
         toggleHudsKey = new KeyMapping(
             "key.falfuns-essentials.toggleHuds",
-            KeyMapping.Category.MISC,
-            GLFW.GLFW_KEY_UNKNOWN
+            GLFW.GLFW_KEY_UNKNOWN,
+            KeyMapping.Category.MISC
+        );
+        openConfigKey = new KeyMapping(
+            "key.falfuns-essentials.openConfig",
+            GLFW.GLFW_KEY_UNKNOWN,
+            KeyMapping.Category.MISC
         );
 
         ArmorHudOverlay.register();

@@ -10,7 +10,6 @@
 		"InstantSoundMixin",
 		"NoBreakParticlesMixin",
 		"NoRedstoneDropMixin",
-		"PistonInteractMixin",
 		"SmoothAttackMixin",
 		"SmoothEquipMixin",
 		"SmoothShieldMixin"

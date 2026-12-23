@@ -21,6 +21,9 @@
 		"client": [
 			"falfun.me.client.FalfunsEssentialsClient"
 		],
+		"modmenu": [
+			"falfun.me.client.ModMenuIntegration"
+		],
 		"oneconfig:config": [
 			"falfun.me.client.OneConfigSetup"
 		]

@@ -69,9 +69,6 @@ public class HudConfig {
     public boolean autoClickerEnabled = false;
     public float autoClickerInterval = 5f;
 
-    // ==================== Power Mode ====================
-    public boolean powerModeEnabled = false;
-
     // ==================== No Block Break Particles ====================
     public boolean noBreakParticles = false;
 
