@@ -10,7 +10,6 @@ import falfun.me.client.kbdisplace.KbDisplacePopupOverlay;
 import falfun.me.client.kbdisplace.KbDisplaceTracker;
 import falfun.me.client.mending.MendIqOverlay;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
 
@@ -21,12 +20,13 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
     public void onInitializeClient() {
         new HudConfig();
 
-        // Register keybinds
-        noRedstoneDropsKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        // Register keybinds — use vanilla KeyMapping constructor
+        // In 26.2, KeyMapping takes (String name, Category category, int keyCode)
+        noRedstoneDropsKey = new KeyMapping(
             "key.falfuns-essentials.noRedstoneDrops",
-            GLFW.GLFW_KEY_UNKNOWN,
-            "category.falfuns-essentials"
-        ));
+            KeyMapping.Category.MISC,
+            GLFW.GLFW_KEY_UNKNOWN
+        );
 
         ArmorHudOverlay.register();
         MendIqOverlay.register();
