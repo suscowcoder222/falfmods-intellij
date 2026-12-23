@@ -78,6 +78,8 @@ public class HudConfig {
     // ==================== Redstone / 0-Tick QoL ====================
     public boolean autoDownHopper = false;
     public boolean autoTopSlab = false;
+    public boolean noRedstoneDrops = false;
+    public boolean noRedstoneDropsToggle = false; // set by keybind
 
     // ==================== Cookie Spear Mace Optimizer ====================
     public boolean smoothSpearLunge = false;

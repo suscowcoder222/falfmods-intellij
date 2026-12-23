@@ -1,5 +1,7 @@
 package falfun.me.client.mixin;
 
+import falfun.me.client.FalfunsEssentialsClient;
+import falfun.me.client.HudConfig;
 import falfun.me.client.autoclicker.AutoClicker;
 import falfun.me.client.kbdisplace.KbDisplaceTracker;
 import net.minecraft.client.Minecraft;
@@ -18,5 +20,14 @@ public class ClientTickMixin {
     private void onClientTick(CallbackInfo ci) {
         KbDisplaceTracker.INSTANCE.tick();
         AutoClicker.INSTANCE.onTick();
+
+        // Handle keybinds
+        if (FalfunsEssentialsClient.noRedstoneDropsKey != null
+            && FalfunsEssentialsClient.noRedstoneDropsKey.consumeClick()) {
+            HudConfig cfg = HudConfig.INSTANCE;
+            if (cfg != null) {
+                cfg.noRedstoneDrops = !cfg.noRedstoneDrops;
+            }
+        }
     }
 }
