@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"package": "falfun.me.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AutoHopperMixin",
+		"AutoTopSlabMixin",
+		"ClientTickMixin",
+		"InstantShieldMixin",
+		"InstantSoundMixin",
+		"NoBreakParticlesMixin",
+		"NoRedstoneDropMixin",
+		"SmoothAttackMixin",
+		"SmoothEquipMixin",
+		"SmoothShieldMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

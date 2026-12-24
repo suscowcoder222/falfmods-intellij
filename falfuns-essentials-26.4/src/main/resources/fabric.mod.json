@@ -1,0 +1,41 @@
+{
+	"schemaVersion": 1,
+	"id": "falfuns-essentials",
+	"version": "${version}",
+	"name": "Falfun's Essentials",
+	"description": "Essential PvP tools: KB displacement trainer + Mend IQ (smart mending helper). Optimized for OneClient.",
+	"authors": [
+		"Falfun"
+	],
+	"contact": {
+		"homepage": "https://github.com/suscowcoder222/falfmods-intellij",
+		"sources": "https://github.com/suscowcoder222/falfmods-intellij"
+	},
+	"license": "MIT",
+	"icon": "assets/falfuns-essentials/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"falfun.me.FalfunsEssentials"
+		],
+		"client": [
+			"falfun.me.client.FalfunsEssentialsClient"
+		],
+		"oneconfig:config": [
+			"falfun.me.client.OneConfigSetup"
+		]
+	},
+	"mixins": [
+		"falfuns-essentials.client.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*",
+		"modmenu": "*"
+	},
+	"suggests": {
+		"oneconfig": "*"
+	}
+}
