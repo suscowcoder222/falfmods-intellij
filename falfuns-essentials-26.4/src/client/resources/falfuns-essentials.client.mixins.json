@@ -12,7 +12,8 @@
 		"NoRedstoneDropMixin",
 		"SmoothAttackMixin",
 		"SmoothEquipMixin",
-		"SmoothShieldMixin"
+		"SmoothShieldMixin",
+		"ShulkerTooltipMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
