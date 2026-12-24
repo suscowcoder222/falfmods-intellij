@@ -1,8 +1,11 @@
 package falfun.me.client;
 
+import falfun.me.client.OneConfigSetup.FalfunsEssentialsConfig;
+
 /**
  * Configuration for Falfun's Essentials HUDs and features.
- * All fields are public instance fields read by the HUD overlays via {@link #INSTANCE}.
+ * All fields are kept; overlays read from these values.
+ * OneConfig changes are synced to this every 40 ticks via ClientTickMixin.
  */
 public class HudConfig {
     public static HudConfig INSTANCE;
@@ -91,5 +94,50 @@ public class HudConfig {
 
     public HudConfig() {
         INSTANCE = this;
+        syncFromOneConfig();
+    }
+
+    /** Copies values from the OneConfig GUI config into this object so overlays see changes. */
+    public void syncFromOneConfig() {
+        FalfunsEssentialsConfig cfg = FalfunsEssentialsConfig.INSTANCE;
+        if (cfg == null) return;
+        this.armorEnabled = cfg.armorEnabled;
+        this.showHelmet = cfg.showHelmet;
+        this.showChestplate = cfg.showChestplate;
+        this.showLeggings = cfg.showLeggings;
+        this.showBoots = cfg.showBoots;
+        this.showMainhand = cfg.showMainhand;
+        this.showOffhand = cfg.showOffhand;
+        this.armorOrientation = cfg.armorOrientation;
+        this.durabilityMode = cfg.durabilityMode;
+        this.showDurabilityBar = cfg.showDurabilityBar;
+        this.hideAtFullDurability = cfg.hideAtFullDurability;
+        this.hudScale = cfg.hudScale;
+        this.slotSpacing = cfg.slotSpacing;
+        this.itemBackground = cfg.itemBackground;
+        this.backgroundOpacity = cfg.backgroundOpacity;
+        this.kbDisplaceEnabled = cfg.kbDisplaceEnabled;
+        this.fadeDurationMs = cfg.fadeDurationMs;
+        this.goodHitColor = cfg.goodHitColor;
+        this.badHitColor = cfg.badHitColor;
+        this.fontScale = cfg.fontScale;
+        this.kbTextShadow = cfg.kbTextShadow;
+        this.minFlickDegrees = cfg.minFlickDegrees;
+        this.attemptWindowTicks = cfg.attemptWindowTicks;
+        this.autoClickerEnabled = cfg.autoClickerEnabled;
+        this.autoClickerInterval = cfg.autoClickerInterval;
+        this.autoDownHopper = cfg.autoDownHopper;
+        this.autoTopSlab = cfg.autoTopSlab;
+        this.noRedstoneDrops = cfg.noRedstoneDrops;
+        this.noBreakParticles = cfg.noBreakParticles;
+        this.smoothSpearLunge = cfg.smoothSpearLunge;
+        this.smoothSpearEquip = cfg.smoothSpearEquip;
+        this.instantLungeSound = cfg.instantLungeSound;
+        this.smoothMaceEquip = cfg.smoothMaceEquip;
+        this.smoothMaceSwing = cfg.smoothMaceSwing;
+        this.smoothAxeEquip = cfg.smoothAxeEquip;
+        this.smoothShieldDisable = cfg.smoothShieldDisable;
+        this.instantShieldDisable = cfg.instantShieldDisable;
+        this.instantShieldMaceSounds = cfg.instantShieldMaceSounds;
     }
 }

@@ -28,6 +28,12 @@ public class ClientTickMixin {
         HudConfig cfg = HudConfig.INSTANCE;
         if (cfg == null) return;
 
+        // Sync OneConfig changes to HudConfig every ~2 seconds (40 ticks)
+        if (Minecraft.getInstance().player != null
+            && Minecraft.getInstance().player.age % 40 == 0) {
+            cfg.syncFromOneConfig();
+        }
+
         if (FalfunsEssentialsClient.noRedstoneDropsKey != null
             && FalfunsEssentialsClient.noRedstoneDropsKey.consumeClick()) {
             cfg.noRedstoneDrops = !cfg.noRedstoneDrops;
