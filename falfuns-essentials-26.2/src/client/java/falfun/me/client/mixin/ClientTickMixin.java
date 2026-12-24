@@ -3,7 +3,6 @@ package falfun.me.client.mixin;
 import falfun.me.client.FalfunsEssentialsClient;
 import falfun.me.client.HudConfig;
 import falfun.me.client.autoclicker.AutoClicker;
-import falfun.me.client.kbdisplace.KbDisplaceHudWrapper;
 import falfun.me.client.kbdisplace.KbDisplacePopupOverlay;
 import falfun.me.client.kbdisplace.KbDisplaceTracker;
 import falfun.me.client.armor.ArmorHudOverlay;
@@ -37,11 +36,10 @@ public class ClientTickMixin {
 
         if (FalfunsEssentialsClient.toggleHudsKey != null
             && FalfunsEssentialsClient.toggleHudsKey.consumeClick()) {
-            // Toggle all HUDs on/off
             boolean anyVisible = !ArmorHudOverlay.POSITION.isHidden()
                 || !MendIqOverlay.POSITION.isHidden()
                 || !KbDisplacePopupOverlay.POSITION.isHidden();
-            boolean newHidden = anyVisible; // hide if any visible, show if all hidden
+            boolean newHidden = anyVisible;
             ArmorHudOverlay.POSITION.setHidden(newHidden);
             MendIqOverlay.POSITION.setHidden(newHidden);
             KbDisplacePopupOverlay.POSITION.setHidden(newHidden);
@@ -53,7 +51,7 @@ public class ClientTickMixin {
             if (mc.player != null) {
                 try {
                     Class<?> oneConfig = Class.forName("org.polyfrost.oneconfig.api.ui.v1.OneConfig");
-                    var method = oneConfig.getMethod("openModConfigScreen", String.class);
+                    java.lang.reflect.Method method = oneConfig.getMethod("openModConfigScreen", String.class);
                     Screen screen = (Screen) method.invoke(null, "falfuns-essentials");
                     if (screen != null) mc.setScreen(screen);
                 } catch (Exception e) {
