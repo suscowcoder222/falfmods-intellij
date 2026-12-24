@@ -8,40 +8,33 @@ param(
 )
 
 $REPO_DIR = Split-Path -Parent $MyInvocation.MyCommand.Path
-$LOG_FILE = "$env:TEMP\hermes-autopull.log"
+$LOG_FILE = "$env:USERPROFILE\.hermes-autopull.log"
 
 function Write-Log {
     param([string]$Message)
-    $timestamp = Get-Date -Format "HH:mm:ss"
+    $timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
     "$timestamp - $Message" | Out-File -Append -FilePath $LOG_FILE
 }
 
-# Find git.exe - GitHub Desktop bundles its own
+# Find git.exe
 function Find-Git {
     $candidates = @(
-        # GitHub Desktop bundled git
-        Join-Path $env:LOCALAPPDATA "GitHubDesktop\app-*\resources\app\git\cmd\git.exe"
-        # Standalone Git for Windows
         "C:\Program Files\Git\cmd\git.exe"
         "C:\Program Files (x86)\Git\cmd\git.exe"
-        # PATH lookup
-        (Get-Command git -ErrorAction SilentlyContinue).Source
     )
+    # Check GitHub Desktop installations
+    $ghDesktop = Get-ChildItem "$env:LOCALAPPDATA\GitHubDesktop\app-*" -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending
+    if ($ghDesktop) {
+        $gitPath = Join-Path $ghDesktop[0].FullName "resources\app\git\cmd\git.exe"
+        if (Test-Path $gitPath) { $candidates += $gitPath }
+    }
+    # PATH lookup
+    $pathGit = (Get-Command git -ErrorAction SilentlyContinue).Source
+    if ($pathGit) { $candidates += $pathGit }
 
     foreach ($candidate in $candidates) {
         if ($candidate -and (Test-Path $candidate)) {
             return $candidate
-        }
-        # Handle wildcard for GitHub Desktop version folder
-        if ($candidate -like '*app-*') {
-            $base = $candidate -replace 'app-\*\\.*', ''
-            $matches = Get-ChildItem "$base\app-*" -Directory -ErrorAction SilentlyContinue | Sort-Object Name -Descending
-            if ($matches) {
-                $gitPath = Join-Path $matches[0].FullName "resources\app\git\cmd\git.exe"
-                if (Test-Path $gitPath) {
-                    return $gitPath
-                }
-            }
         }
     }
     return $null
@@ -49,22 +42,24 @@ function Find-Git {
 
 $GIT = Find-Git
 if (-not $GIT) {
-    Write-Log "ERROR: git not found! Install Git or GitHub Desktop."
+    Write-Log "ERROR: git not found!"
     exit 1
 }
 
 Write-Log "Using git: $GIT"
+Write-Log "Repo: $REPO_DIR"
 
 function Test-NewCommits {
     try {
-        # Fetch without changing local files - very lightweight
+        # Ensure we're on main branch
+        & $GIT -C $REPO_DIR checkout main 2>&1 | Out-Null
+        # Fetch
         $fetch = & $GIT -C $REPO_DIR fetch origin 2>&1
         if ($LASTEXITCODE -ne 0) {
             Write-Log "Fetch failed: $fetch"
             return $false
         }
-
-        # Check if we're behind origin/main
+        # Check if behind
         $behind = & $GIT -C $REPO_DIR rev-list --count HEAD..origin/main 2>&1
         if ($LASTEXITCODE -eq 0 -and [int]$behind -gt 0) {
             Write-Log "Behind by $behind commit(s)"
@@ -72,42 +67,40 @@ function Test-NewCommits {
         }
         return $false
     } catch {
-        Write-Log "Error checking commits: $_"
+        Write-Log "Error: $_"
         return $false
     }
 }
 
 function Update-Repo {
-    Write-Log "New commits found, pulling..."
+    Write-Log "Pulling..."
     $result = & $GIT -C $REPO_DIR pull origin main 2>&1
-    $result | Out-File -Append -FilePath $LOG_FILE
     if ($LASTEXITCODE -eq 0) {
-        Write-Log "Pull successful!"
+        Write-Log "OK"
     } else {
-        Write-Log "Pull failed - check git status"
+        Write-Log "FAILED: $result"
     }
 }
 
-# Install mode - adds to startup
 if ($Install) {
     $taskName = "HermesAutoPull-falfmods"
     $scriptPath = $MyInvocation.MyCommand.Path
     $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File `"$scriptPath`""
-    $trigger = New-ScheduledTaskTrigger -AtStartup
+    # Run at USER logon, not system startup
+    $trigger = New-ScheduledTaskTrigger -AtLogOn
     $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
     Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Settings $settings -RunLevel Limited -Force
-    Write-Host "Auto-pull installed! Runs at startup. Log: $LOG_FILE"
+    Write-Host "Installed! Runs at user logon. Log: $LOG_FILE"
     exit
 }
 
 if ($Uninstall) {
     Unregister-ScheduledTask -TaskName "HermesAutoPull-falfmods" -Confirm:$false 2>$null
-    Write-Host "Auto-pull uninstalled."
+    Write-Host "Uninstalled."
     exit
 }
 
-# Main loop - runs in background
-Write-Log "Auto-pull started for $REPO_DIR"
+Write-Log "Auto-pull started"
 while ($true) {
     if (Test-NewCommits) {
         Update-Repo
