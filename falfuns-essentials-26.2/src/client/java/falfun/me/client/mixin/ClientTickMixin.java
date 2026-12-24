@@ -53,7 +53,7 @@ public class ClientTickMixin {
                     Class<?> oneConfig = Class.forName("org.polyfrost.oneconfig.api.ui.v1.OneConfig");
                     java.lang.reflect.Method method = oneConfig.getMethod("openModConfigScreen", String.class);
                     Screen screen = (Screen) method.invoke(null, "falfuns-essentials");
-                    if (screen != null) mc.setScreen(screen);
+                    if (screen != null) mc.screen = screen;
                 } catch (Exception e) {
                     // OneConfig not available
                 }
