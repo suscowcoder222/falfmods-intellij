@@ -1,14 +1,9 @@
 package falfun.me.client.mixin;
 
-import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.component.BundleContents;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.block.Block;
@@ -30,7 +25,7 @@ public class ShulkerTooltipMixin {
         if (tooltip == null || tooltip.isEmpty()) return;
 
         // Only show detailed tooltip when holding shift
-        boolean details = Screen.hasShiftDown();
+        boolean details = Minecraft.getInstance().hasShiftDown();
 
         // Check for shulker box
         if (self.getItem() instanceof BlockItem blockItem) {
@@ -51,16 +46,12 @@ public class ShulkerTooltipMixin {
         if (contents == null) return;
 
         // Get all non-empty items
-        List<ItemStack> nonEmpty = new java.util.ArrayList<>();
-        for (int i = 0; i < contents.getSlots(); i++) {
-            ItemStack slot = contents.getStackInSlot(i);
-            if (!slot.isEmpty()) {
-                nonEmpty.add(slot);
-            }
-        }
+        List<ItemStack> nonEmpty = contents.allItemsCopyStream()
+            .filter(s -> !s.isEmpty())
+            .toList();
 
         if (nonEmpty.isEmpty()) {
-            tooltip.add(Component.literal("§7Empty").italic());
+            tooltip.add(Component.literal("§7Empty"));
             return;
         }
 
@@ -119,9 +110,9 @@ public class ShulkerTooltipMixin {
         BundleContents contents = stack.get(DataComponents.BUNDLE_CONTENTS);
         if (contents == null) return;
 
-        List<ItemStack> items = contents.items();
+        List<ItemStack> items = contents.itemCopyStream().toList();
         if (items.isEmpty()) {
-            tooltip.add(Component.literal("§7Empty").italic());
+            tooltip.add(Component.literal("§7Empty"));
             return;
         }
 

@@ -30,7 +30,7 @@ public class ClientTickMixin {
 
         // Sync OneConfig changes to HudConfig every ~2 seconds (40 ticks)
         if (Minecraft.getInstance().player != null
-            && Minecraft.getInstance().player.age % 40 == 0) {
+            && Minecraft.getInstance().player.tickCount % 40 == 0) {
             cfg.syncFromOneConfig();
         }
 
