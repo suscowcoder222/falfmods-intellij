@@ -8,7 +8,6 @@ import falfun.me.client.kbdisplace.KbDisplaceTracker;
 import falfun.me.client.armor.ArmorHudOverlay;
 import falfun.me.client.mending.MendIqOverlay;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -45,19 +44,6 @@ public class ClientTickMixin {
             KbDisplacePopupOverlay.POSITION.setHidden(newHidden);
         }
 
-        if (FalfunsEssentialsClient.openConfigKey != null
-            && FalfunsEssentialsClient.openConfigKey.consumeClick()) {
-            Minecraft mc = Minecraft.getInstance();
-            if (mc.player != null) {
-                try {
-                    Class<?> oneConfig = Class.forName("org.polyfrost.oneconfig.api.ui.v1.OneConfig");
-                    java.lang.reflect.Method method = oneConfig.getMethod("openModConfigScreen", String.class);
-                    Screen screen = (Screen) method.invoke(null, "falfuns-essentials");
-                    if (screen != null) mc.screen = screen;
-                } catch (Exception e) {
-                    // OneConfig not available
-                }
-            }
-        }
+
     }
 }

@@ -16,7 +16,6 @@ import org.lwjgl.glfw.GLFW;
 public class FalfunsEssentialsClient implements ClientModInitializer {
     public static KeyMapping noRedstoneDropsKey;
     public static KeyMapping toggleHudsKey;
-    public static KeyMapping openConfigKey;
 
     @Override
     public void onInitializeClient() {
@@ -33,12 +32,6 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
             GLFW.GLFW_KEY_UNKNOWN,
             KeyMapping.Category.MISC
         );
-        openConfigKey = new KeyMapping(
-            "key.falfuns-essentials.openConfig",
-            GLFW.GLFW_KEY_UNKNOWN,
-            KeyMapping.Category.MISC
-        );
-
         ArmorHudOverlay.register();
         MendIqOverlay.register();
         KbDisplacePopupOverlay.register();
