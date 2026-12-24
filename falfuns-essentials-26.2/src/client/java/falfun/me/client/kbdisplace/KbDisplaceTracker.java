@@ -120,12 +120,20 @@ public class KbDisplaceTracker {
         prevPitch = currentPitch;
         hasPrevAngles = true;
 
-        // --- Attack Detection (entity only) ---
+        // --- Attack Detection (entity only, within range) ---
         boolean isDown = mc.options.keyAttack.isDown();
         if (isDown && !wasKeyDown) {
             HitResult hit = mc.hitResult;
-            if (hit != null && hit.getType() == HitResult.Type.ENTITY) {
-                onAttack();
+            if (hit instanceof EntityHitResult entityHit) {
+                var target = entityHit.getEntity();
+                // Only count if entity is alive, attackable, and within reach
+                if (target != null && target.isAlive() && !target.isInvulnerable()) {
+                    double dist = mc.player.distanceToSqr(target);
+                    double reach = mc.player.isCreative() || mc.player.isSpectator() ? 5.0 : 3.0;
+                    if (dist <= reach * reach) {
+                        onAttack();
+                    }
+                }
             }
         }
         wasKeyDown = isDown;

@@ -43,17 +43,7 @@ public class KbDisplacePopupOverlay implements HudElement {
         int flickTicks = tracker.getLastFlickToHitTicks();
 
         int color = success ? cfg.goodHitColor : cfg.badHitColor;
-        String label = success ? "KB" : "MISS";
-        String timing;
-
-        if (ticksSlow == 0) {
-            timing = "+0t";
-        } else {
-            timing = "+" + ticksSlow + "t";
-        }
-
-        // Build display text
-        String displayText = label + " " + timing;
+        String displayText = success ? "0" : "+" + ticksSlow;
 
         int baseX = (int) POSITION.getX();
         int baseY = (int) POSITION.getY();
