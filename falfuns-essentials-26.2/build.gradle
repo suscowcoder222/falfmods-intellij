@@ -34,8 +34,8 @@ dependencies {
 	// OneConfig for HUD editor support (compileOnly — provided at runtime)
 	compileOnly "org.polyfrost.oneconfig:26.2-fabric:1.10.2"
 
-	// ModMenu for config screen access
-	modCompileOnly "com.terraformersmc:modmenu:12.0.0"
+	// ModMenu for config screen access (already in OneClient at runtime)
+	compileOnly "com.terraformersmc:modmenu:12.0.0"
 }
 
 processResources {
