@@ -9,6 +9,7 @@ import falfun.me.client.kbdisplace.KbDisplaceHudWrapper;
 import falfun.me.client.kbdisplace.KbDisplacePopupOverlay;
 import falfun.me.client.kbdisplace.KbDisplaceTracker;
 import falfun.me.client.mending.MendIqOverlay;
+import falfun.me.client.notes.FalfunDocsScreen;
 import falfun.me.client.signbanner.SignBannerHitbox;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.KeyMapping;
@@ -18,6 +19,7 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
     public static KeyMapping noRedstoneDropsKey;
     public static KeyMapping toggleHudsKey;
     public static KeyMapping toggleSignBannerKey;
+    public static KeyMapping openFalfunDocsKey;
 
     @Override
     public void onInitializeClient() {
@@ -37,6 +39,11 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
         toggleSignBannerKey = new KeyMapping(
             "key.falfuns-essentials.toggleSignBanner",
             GLFW.GLFW_KEY_UNKNOWN,
+            KeyMapping.Category.MISC
+        );
+        openFalfunDocsKey = new KeyMapping(
+            "key.falfuns-essentials.openFalfunDocs",
+            GLFW.GLFW_KEY_F8,
             KeyMapping.Category.MISC
         );
         ArmorHudOverlay.register();

@@ -7,6 +7,7 @@ import falfun.me.client.kbdisplace.KbDisplacePopupOverlay;
 import falfun.me.client.kbdisplace.KbDisplaceTracker;
 import falfun.me.client.armor.ArmorHudOverlay;
 import falfun.me.client.mending.MendIqOverlay;
+import falfun.me.client.notes.FalfunDocsScreen;
 import net.minecraft.client.Minecraft;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -56,6 +57,11 @@ public class ClientTickMixin {
             // Sync back to OneConfig so the toggle switch updates
             var oneCfg = falfun.me.client.OneConfigSetup.FalfunsEssentialsConfig.INSTANCE;
             if (oneCfg != null) oneCfg.signBannerEnabled = cfg.signBannerEnabled;
+        }
+
+        if (FalfunsEssentialsClient.openFalfunDocsKey != null
+            && FalfunsEssentialsClient.openFalfunDocsKey.consumeClick()) {
+            FalfunDocsScreen.open();
         }
 
     }

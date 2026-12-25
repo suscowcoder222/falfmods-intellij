@@ -1,5 +1,6 @@
 {
     "key.falfuns-essentials.noRedstoneDrops": "Toggle No Redstone Drops",
     "key.falfuns-essentials.toggleHuds": "Toggle All HUDs",
-    "key.falfuns-essentials.toggleSignBanner": "Toggle Sign/Banner Hitbox"
+    "key.falfuns-essentials.toggleSignBanner": "Toggle Sign/Banner Hitbox",
+    "key.falfuns-essentials.openFalfunDocs": "Open Falfun Docs"
 }
