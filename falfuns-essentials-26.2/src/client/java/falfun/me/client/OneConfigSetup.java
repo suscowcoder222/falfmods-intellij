@@ -1,5 +1,6 @@
 package falfun.me.client;
 
+import falfun.me.client.notes.FalfunDocsScreen;
 import org.polyfrost.oneconfig.api.config.v1.Config;
 import org.polyfrost.oneconfig.api.config.v1.ConfigEntrypoint;
 import org.polyfrost.oneconfig.api.config.v1.annotations.*;
@@ -121,6 +122,14 @@ public class OneConfigSetup implements ConfigEntrypoint {
 
         @Switch(category = "qol", title = "No Block Break Particles")
         public boolean noBreakParticles = false;
+
+        // ==================== Falfun Docs ====================
+        @Button(category = "docs", title = "Falfun Docs",
+            text = "Open Falfun Docs",
+            description = "Opens the in-game notes editor")
+        public void openFalfunDocs() {
+            FalfunDocsScreen.open();
+        }
 
         // ==================== Sign & Banner Hitbox ====================
         @Switch(category = "signbanner", title = "Enabled", description = "Show hitbox shading for signs and banners, and exclude from block highlight")
