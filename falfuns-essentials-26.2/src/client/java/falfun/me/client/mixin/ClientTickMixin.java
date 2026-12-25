@@ -50,6 +50,13 @@ public class ClientTickMixin {
             KbDisplacePopupOverlay.POSITION.setHidden(newHidden);
         }
 
+        if (FalfunsEssentialsClient.toggleSignBannerKey != null
+            && FalfunsEssentialsClient.toggleSignBannerKey.consumeClick()) {
+            cfg.signBannerEnabled = !cfg.signBannerEnabled;
+            // Sync back to OneConfig so the toggle switch updates
+            var oneCfg = falfun.me.client.OneConfigSetup.FalfunsEssentialsConfig.INSTANCE;
+            if (oneCfg != null) oneCfg.signBannerEnabled = cfg.signBannerEnabled;
+        }
 
     }
 }

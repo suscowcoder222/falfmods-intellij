@@ -81,6 +81,13 @@ public class HudConfig {
     public boolean noRedstoneDrops = false;
     public boolean noRedstoneDropsToggle = false; // set by keybind
 
+    // ==================== Sign & Banner Hitbox ====================
+    public boolean signBannerEnabled = true;
+    public boolean signBannerShowSigns = true;
+    public boolean signBannerShowBanners = true;
+    public int signBannerColor = 0x44FF0000;
+    public boolean signBannerToggle = false; // set by keybind
+
     // ==================== Cookie Spear Mace Optimizer ====================
     public boolean smoothSpearLunge = false;
     public boolean smoothSpearEquip = false;
@@ -130,6 +137,10 @@ public class HudConfig {
         this.autoTopSlab = cfg.autoTopSlab;
         this.noRedstoneDrops = cfg.noRedstoneDrops;
         this.noBreakParticles = cfg.noBreakParticles;
+        this.signBannerEnabled = cfg.signBannerEnabled;
+        this.signBannerShowSigns = cfg.signBannerShowSigns;
+        this.signBannerShowBanners = cfg.signBannerShowBanners;
+        this.signBannerColor = cfg.signBannerColor;
         this.smoothSpearLunge = cfg.smoothSpearLunge;
         this.smoothSpearEquip = cfg.smoothSpearEquip;
         this.instantLungeSound = cfg.instantLungeSound;

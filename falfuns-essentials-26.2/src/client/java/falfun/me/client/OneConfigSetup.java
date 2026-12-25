@@ -122,6 +122,19 @@ public class OneConfigSetup implements ConfigEntrypoint {
         @Switch(category = "qol", title = "No Block Break Particles")
         public boolean noBreakParticles = false;
 
+        // ==================== Sign & Banner Hitbox ====================
+        @Switch(category = "signbanner", title = "Enabled", description = "Show hitbox shading for signs and banners, and exclude from block highlight")
+        public boolean signBannerEnabled = true;
+
+        @Switch(category = "signbanner", title = "Show Sign Hitboxes")
+        public boolean signBannerShowSigns = true;
+
+        @Switch(category = "signbanner", title = "Show Banner Hitboxes")
+        public boolean signBannerShowBanners = true;
+
+        @Color(category = "signbanner", title = "Shading Color")
+        public int signBannerColor = 0x44FF0000;
+
         // ==================== Optimizer ====================
         @Switch(category = "opt", title = "Smooth Spear Lunge")
         public boolean smoothSpearLunge = false;

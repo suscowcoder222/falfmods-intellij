@@ -9,6 +9,7 @@ import falfun.me.client.kbdisplace.KbDisplaceHudWrapper;
 import falfun.me.client.kbdisplace.KbDisplacePopupOverlay;
 import falfun.me.client.kbdisplace.KbDisplaceTracker;
 import falfun.me.client.mending.MendIqOverlay;
+import falfun.me.client.signbanner.SignBannerHitbox;
 import net.fabricmc.api.ClientModInitializer;
 import net.minecraft.client.KeyMapping;
 import org.lwjgl.glfw.GLFW;
@@ -16,6 +17,7 @@ import org.lwjgl.glfw.GLFW;
 public class FalfunsEssentialsClient implements ClientModInitializer {
     public static KeyMapping noRedstoneDropsKey;
     public static KeyMapping toggleHudsKey;
+    public static KeyMapping toggleSignBannerKey;
 
     @Override
     public void onInitializeClient() {
@@ -32,11 +34,17 @@ public class FalfunsEssentialsClient implements ClientModInitializer {
             GLFW.GLFW_KEY_UNKNOWN,
             KeyMapping.Category.MISC
         );
+        toggleSignBannerKey = new KeyMapping(
+            "key.falfuns-essentials.toggleSignBanner",
+            GLFW.GLFW_KEY_UNKNOWN,
+            KeyMapping.Category.MISC
+        );
         ArmorHudOverlay.register();
         MendIqOverlay.register();
         KbDisplacePopupOverlay.register();
         KbDisplaceTracker.INSTANCE.reset();
         AutoClicker.INSTANCE.reset();
+        SignBannerHitbox.register();
 
         // Register OneConfig HUD wrappers for the HUD editor
         registerOneConfigWrappers();
